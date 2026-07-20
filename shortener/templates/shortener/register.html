@@ -1,0 +1,79 @@
+{% extends 'shortener/base.html' %}
+
+{% block content %}
+<div class="row justify-content-center mt-5">
+    <div class="col-md-6 col-lg-5">
+        <div class="card">
+            <div class="card-header text-center">
+                <i class="bi bi-person-plus me-1"></i> Create Account
+            </div>
+            <div class="card-body">
+                <style>
+                    .register-form p {
+                        margin-bottom: 1rem;
+                    }
+                    .register-form label {
+                        display: block;
+                        font-weight: 600;
+                        color: rgba(255, 255, 255, 0.8);
+                        margin-bottom: 0.4rem;
+                    }
+                    .register-form input {
+                        display: block;
+                        width: 100%;
+                        padding: 0.75rem 1rem;
+                        background: rgba(255, 255, 255, 0.07);
+                        border: 1px solid rgba(255, 255, 255, 0.15);
+                        border-radius: 10px;
+                        color: #fff;
+                        transition: border-color 0.15s ease, box-shadow 0.15s ease;
+                    }
+                    .register-form input:focus {
+                        outline: none;
+                        border-color: #7c3aed;
+                        box-shadow: 0 0 0 3px rgba(124, 58, 237, 0.2);
+                    }
+                    .register-form input::placeholder {
+                        color: rgba(255, 255, 255, 0.35);
+                    }
+                    .register-form .helptext {
+                        display: block;
+                        color: rgba(255, 255, 255, 0.35);
+                        font-size: 0.8rem;
+                        margin-top: 0.25rem;
+                    }
+                    .register-form .errorlist {
+                        list-style: none;
+                        padding: 0;
+                        margin: 0.25rem 0 0 0;
+                        color: #fca5a5;
+                        font-size: 0.85rem;
+                    }
+                    .register-form ul:not(.errorlist) {
+                        list-style: none;
+                        padding: 0;
+                        margin: 0.25rem 0 0 0;
+                    }
+                    .register-form ul:not(.errorlist) li {
+                        color: rgba(255, 255, 255, 0.35);
+                        font-size: 0.8rem;
+                    }
+                </style>
+                <form method="POST" class="register-form">
+                    {% csrf_token %}
+                    {{ form.as_p }}
+                    <div class="d-grid mt-4">
+                        <button type="submit" class="btn btn-primary btn-lg">
+                            <i class="bi bi-person-check me-1"></i> Register
+                        </button>
+                    </div>
+                </form>
+                <div class="text-center mt-4">
+                    <span style="color: rgba(255,255,255,0.4);">Already have an account?</span>
+                    <a href="{% url 'login' %}" class="fw-semibold">Login here</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

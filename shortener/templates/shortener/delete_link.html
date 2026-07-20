@@ -1,0 +1,45 @@
+{% extends 'shortener/base.html' %}
+
+{% block content %}
+<div class="row justify-content-center mt-5">
+    <div class="col-md-6 col-lg-5">
+        <div class="card border-danger" style="border-color: rgba(239, 68, 68, 0.3) !important;">
+            <div class="card-header text-center" style="color: #fca5a5;">
+                <i class="bi bi-exclamation-triangle me-1"></i> Confirm Deletion
+            </div>
+            <div class="card-body text-center">
+                <i class="bi bi-trash" style="font-size: 3rem; color: rgba(239, 68, 68, 0.4);"></i>
+                <h5 class="mt-3 fw-semibold" style="color: #e0e0e0;">Delete this shortened link?</h5>
+                <p class="mt-2" style="color: rgba(255,255,255,0.5);">This action cannot be undone.</p>
+
+                <div class="short-url-box text-start mt-3 mb-4 p-3">
+                    <div style="color: rgba(255,255,255,0.4); font-size: 0.75rem; font-family: system-ui; text-transform: uppercase; letter-spacing: 0.5px;">
+                        <i class="bi bi-globe me-1"></i>Original URL
+                    </div>
+                    <div class="mt-1" style="word-break: break-all; color: #e0e0e0;">
+                        {{ link.original_url }}
+                    </div>
+                    <div class="mt-3" style="color: rgba(255,255,255,0.4); font-size: 0.75rem; font-family: system-ui; text-transform: uppercase; letter-spacing: 0.5px;">
+                        <i class="bi bi-link-45deg me-1"></i>Short Link
+                    </div>
+                    <div class="mt-1" style="color: #a78bfa;">
+                        {{ request.get_host }}/{{ link.short_code }}
+                    </div>
+                </div>
+
+                <form method="POST">
+                    {% csrf_token %}
+                    <div class="d-flex gap-2 justify-content-center">
+                        <a href="{% url 'link_list' %}" class="btn btn-outline-light px-4">
+                            <i class="bi bi-x-lg me-1"></i> Cancel
+                        </a>
+                        <button type="submit" class="btn btn-danger px-4">
+                            <i class="bi bi-trash me-1"></i> Delete
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

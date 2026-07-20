@@ -1,0 +1,130 @@
+{% extends 'shortener/base.html' %}
+
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <h4 class="mb-0 fw-bold" style="color: #e0e0e0;">
+        <i class="bi bi-list-ul me-2"></i>My Links
+    </h4>
+    <a href="{% url 'add_link' %}" class="btn btn-primary">
+        <i class="bi bi-plus-lg me-1"></i> Shorten a Link
+    </a>
+</div>
+
+{% if links %}
+    <!-- Mobile card layout -->
+    <div class="d-lg-none">
+        {% for link in links %}
+            <div class="card mb-3">
+                <div class="card-body">
+                    <div class="d-flex justify-content-between align-items-start mb-2">
+                        <div class="truncate-url me-2" title="{{ link.original_url }}">
+                            <i class="bi bi-globe me-1"></i>{{ link.original_url }}
+                        </div>
+                        <span class="badge-clicks ms-2 flex-shrink-0">
+                            <i class="bi bi-bar-chart me-1"></i>{{ link.click_count }} click{{ link.click_count|pluralize }}
+                        </span>
+                    </div>
+                    <div class="d-flex align-items-center gap-2 mt-2">
+                        <div class="short-url-box flex-grow-1">
+                            {{ request.get_host }}/{{ link.short_code }}
+                        </div>
+                        <button class="copy-btn" data-url="{{ request.get_host }}/{{ link.short_code }}" onclick="copyLink(this)">
+                            <i class="bi bi-clipboard"></i>
+                        </button>
+                        <a href="{% url 'delete_link' link.pk %}" class="btn-link-custom" title="Delete link">
+                            <i class="bi bi-trash"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        {% endfor %}
+    </div>
+
+    <!-- Desktop table layout -->
+    <div class="card d-none d-lg-block">
+        <div class="card-body p-0">
+            <table class="table table-hover mb-0">
+                <thead>
+                    <tr>
+                        <th style="width: 30%;">Original URL</th>
+                        <th style="width: 45%;">Short Link</th>
+                        <th style="width: 12%;" class="text-center">Clicks</th>
+                        <th style="width: 13%;" class="text-center">Action</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for link in links %}
+                        <tr>
+                            <td>
+                                <div class="truncate-url" title="{{ link.original_url }}">
+                                    <i class="bi bi-globe me-1" style="color: rgba(255,255,255,0.3);"></i>
+                                    {{ link.original_url }}
+                                </div>
+                            </td>
+                            <td>
+                                <div class="d-flex align-items-center gap-2">
+                                    <div class="short-url-box flex-grow-1">
+                                        {{ request.get_host }}/{{ link.short_code }}
+                                    </div>
+                                    <button class="copy-btn" data-url="{{ request.get_host }}/{{ link.short_code }}" onclick="copyLink(this)">
+                                        <i class="bi bi-clipboard"></i>
+                                    </button>
+                                </div>
+                            </td>
+                            <td class="text-center">
+                                <span class="badge-clicks">
+                                    <i class="bi bi-bar-chart me-1"></i>{{ link.click_count }}
+                                </span>
+                            </td>
+                            <td class="text-center">
+                                <a href="{% url 'delete_link' link.pk %}" class="btn-link-custom" title="Delete link">
+                                    <i class="bi bi-trash fs-5"></i>
+                                </a>
+                            </td>
+                        </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+{% else %}
+    <!-- Empty State -->
+    <div class="card">
+        <div class="card-body empty-state">
+            <i class="bi bi-link-45deg"></i>
+            <h5>No links yet</h5>
+            <p class="mb-4">Shorten your first one to get started!</p>
+            <a href="{% url 'add_link' %}" class="btn btn-primary">
+                <i class="bi bi-plus-lg me-1"></i> Shorten Your First Link
+            </a>
+        </div>
+    </div>
+{% endif %}
+{% endblock %}
+
+{% block extra_js %}
+<script>
+function copyLink(btn) {
+    const url = btn.getAttribute('data-url');
+    navigator.clipboard.writeText(url).then(() => {
+        btn.classList.add('copied');
+        const icon = btn.querySelector('i');
+        icon.className = 'bi bi-check-lg';
+        setTimeout(() => {
+            btn.classList.remove('copied');
+            icon.className = 'bi bi-clipboard';
+        }, 2000);
+    }).catch(() => {
+        // fallback: select the text manually
+        const box = btn.closest('.d-flex')?.querySelector('.short-url-box');
+        if (box) {
+            const range = document.createRange();
+            range.selectNodeContents(box);
+            const sel = window.getSelection();
+            sel.removeAllRanges();
+            sel.addRange(range);
+        }
+    });
+}
+</script>
+{% endblock %}
